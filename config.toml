@@ -1,4 +1,4 @@
-baseURL = "/"
+baseURL = "https://hg2505.github.io/astralfood-fcaj-workshop/"
 relativeURLs = true
 canonifyURLs = false
 defaultContentLanguage = "en"
