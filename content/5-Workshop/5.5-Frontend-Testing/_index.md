@@ -60,6 +60,13 @@ curl -i https://d2mihrc22u6swg.cloudfront.net/api/v1/admin/stores
 2. Check EC2 runtime logs via `pm2 logs astralfood-backend --lines 30`.
 3. Audit **AWS Cost Explorer** service breakdown to confirm infrastructure spend stays within Free Tier / Credit limits.
 
+#### 4. Live Production Demo & Video Proof
+
+- **Live Production Frontend (CloudFront + S3):** [https://dl2uzojz50nh6.cloudfront.net](https://dl2uzojz50nh6.cloudfront.net)
+- **Live Production Backend API (CloudFront + WAF + EC2):** [https://d2mihrc22u6swg.cloudfront.net/api/v1](https://d2mihrc22u6swg.cloudfront.net/api/v1)
+- **End-to-End Video Demo (Customer → Merchant → Admin → S3 PDF & SES):** [AstralFood_Live_Demo_VuHuyDuc.mp4](https://huyduck2005.github.io/fcaj-internship-report/videos/AstralFood_Live_Demo_VuHuyDuc.mp4)
+- **GitHub Source Repository:** [https://github.com/KiroYHR/astral-food](https://github.com/KiroYHR/astral-food)
+
 ![TypeScript Build, PM2 Online Status, and CloudFront HTTPS RBAC API Test](/images/5-Workshop/ec2-pm2-api-rbac-test.png)
 *Figure 5.5a: Clean `npm run build` (`tsc`), PM2 `astralfood-backend` running `online` on EC2, and live CloudFront HTTPS RBAC verification.*
 

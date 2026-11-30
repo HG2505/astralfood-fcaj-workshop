@@ -14,6 +14,8 @@ pre: " <b> 2. </b> "
 
 - **Production Frontend (CloudFront + S3):** `https://dl2uzojz50nh6.cloudfront.net`
 - **Production Backend API (CloudFront + AWS WAF + EC2):** `https://d2mihrc22u6swg.cloudfront.net/api/v1`
+- **End-to-End Live Video Demo:** `https://huyduck2005.github.io/fcaj-internship-report/videos/AstralFood_Live_Demo_VuHuyDuc.mp4`
+- **Project Source Code (GitHub):** `https://github.com/KiroYHR/astral-food`
 
 ---
 
@@ -35,7 +37,7 @@ pre: " <b> 2. </b> "
 ### 3. Proposed Solution & AWS Architecture
 
 #### Architecture Diagram
-![AstralFood Multi-Tenant Architecture on AWS](/images/2-Proposal/astralfood-aws-architecture.jpg)
+![AstralFood Multi-Tenant Architecture on AWS](/images/2-Proposal/astralfood-aws-architecture.png)
 *Figure 1: Three-tier AWS architecture for AstralFood (`ap-southeast-1`) combining S3 + CloudFront + WAF, EC2 + RDS PostgreSQL, and asynchronous SQS + Lambda + SES processing.*
 
 #### 11 AWS Services Deployed in Production
@@ -43,11 +45,11 @@ pre: " <b> 2. </b> "
 | Category | AWS Service | Production Role in AstralFood |
 | :--- | :--- | :--- |
 | **Compute** | **Amazon EC2** | `t3.micro` (Ubuntu Linux) running Node.js/Express TypeScript API on port `8000` via PM2 + systemd |
-| **Compute (Serverless)** | **AWS Lambda** | `astralfood-order-processor` (`Node.js 22.x`) consuming SQS batches concurrently with `Promise.allSettled` |
+| **Compute (Serverless)** | **AWS Lambda** | `astralfood-order-processor` (`Node.js 22.x`, 256 MB, 30s timeout) consuming SQS (`BatchSize = 10`, `ReportBatchItemFailures`) with `Promise.allSettled` |
 | **Database** | **Amazon RDS** | PostgreSQL 18.3 (`db.t4g.micro`, Single-AZ, SSL `sslmode=require`) storing 7 normalized tables |
 | **Storage** | **Amazon S3 (3 Buckets)** | `astralfood-frontend-*` (SPA), `astralfood-media-*` (Catalog/Store images + CORS), `astralfood-invoices-*` (PDF VAT invoices) |
-| **Networking & CDN** | **Amazon VPC & CloudFront** | VPC Security Groups isolating EC2 ↔ RDS; two CloudFront distributions serving HTTPS for Frontend & Backend |
-| **Security** | **AWS IAM & AWS WAF** | Least-Privilege IAM Groups (`Frontend-Group`, `Serverless-Group`) & AWS WAF (Free Plan) on Backend CloudFront |
+| **Networking & CDN** | **Amazon VPC & CloudFront** | Default VPC with Security Groups (`astralfood-ec2-sg`, `astralfood-rds-sg`, SSL `sslmode=require`); two CloudFront distributions serving HTTPS for Frontend & Backend |
+| **Security** | **AWS IAM & AWS WAF** | Least-Privilege IAM Groups (`Frontend-Group`, `Serverless-Group`) & AWS WAF (`Core protections: Enabled - Monitor mode`, CloudFront Free Plan `$0/month`) |
 | **Integration & Email** | **Amazon SQS & Amazon SES** | `astralfood-orders-queue` decoupling order events; SES for sandbox email verification, welcome emails & order alerts |
 | **Observability** | **Amazon CloudWatch** | Capturing Lambda execution logs, SES sandbox diagnostics, and production operational metrics |
 

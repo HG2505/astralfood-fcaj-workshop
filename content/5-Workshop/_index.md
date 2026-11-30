@@ -16,6 +16,8 @@ The architecture pairs a TypeScript **Core REST API (Node.js + Express + Prisma 
 
 - **Live Production Frontend (CloudFront + S3):** `https://dl2uzojz50nh6.cloudfront.net`
 - **Live Production Backend API (CloudFront + WAF + EC2):** `https://d2mihrc22u6swg.cloudfront.net/api/v1`
+- **End-to-End Live Video Demo:** `https://huyduck2005.github.io/fcaj-internship-report/videos/AstralFood_Live_Demo_VuHuyDuc.mp4`
+- **Project Source Code (GitHub):** `https://github.com/KiroYHR/astral-food`
 
 #### Workshop Modules (6 Parts)
 

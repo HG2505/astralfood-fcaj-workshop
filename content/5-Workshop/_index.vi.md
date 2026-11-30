@@ -16,6 +16,8 @@ Hệ thống kết hợp giữa **Core RESTful API (Node.js + Express + TypeScri
 
 - **Giao diện Production (CloudFront + S3):** `https://dl2uzojz50nh6.cloudfront.net`
 - **Backend API Production (CloudFront + WAF + EC2):** `https://d2mihrc22u6swg.cloudfront.net/api/v1`
+- **Video Demo End-to-End:** `https://huyduck2005.github.io/fcaj-internship-report/videos/AstralFood_Live_Demo_VuHuyDuc.mp4`
+- **Mã nguồn dự án (GitHub):** `https://github.com/KiroYHR/astral-food`
 
 #### Nội dung thực hành (6 phần)
 

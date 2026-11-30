@@ -14,6 +14,8 @@ pre: " <b> 2. </b> "
 
 - **Cổng Frontend Production (CloudFront + S3):** `https://dl2uzojz50nh6.cloudfront.net`
 - **Cổng Backend API Production (CloudFront + AWS WAF + EC2):** `https://d2mihrc22u6swg.cloudfront.net/api/v1`
+- **Video Demo End-to-End:** `https://huyduck2005.github.io/fcaj-internship-report/videos/AstralFood_Live_Demo_VuHuyDuc.mp4`
+- **Mã nguồn dự án (GitHub):** `https://github.com/KiroYHR/astral-food`
 
 ---
 
@@ -35,7 +37,7 @@ pre: " <b> 2. </b> "
 ### 3. Giải pháp đề xuất & Kiến trúc AWS (Proposed Solution)
 
 #### Sơ đồ Kiến trúc Hệ thống
-![Kiến trúc hệ thống AstralFood Multi-Tenant trên AWS](/images/2-Proposal/astralfood-aws-architecture.jpg)
+![Kiến trúc hệ thống AstralFood Multi-Tenant trên AWS](/images/2-Proposal/astralfood-aws-architecture.png)
 *Hình 1: Kiến trúc tổng thể 3 tầng của nền tảng AstralFood trên AWS (`ap-southeast-1`) kết hợp S3 + CloudFront + WAF, EC2 + RDS PostgreSQL và đường ống bất đồng bộ SQS + Lambda + SES.*
 
 #### 11 Dịch vụ AWS được triển khai thực tế trên Production
@@ -43,11 +45,11 @@ pre: " <b> 2. </b> "
 | Nhóm dịch vụ | Dịch vụ AWS | Cấu hình & Vai trò trong AstralFood |
 | :--- | :--- | :--- |
 | **Compute** | **Amazon EC2** | `t3.micro` (Ubuntu Linux) chạy Node.js/Express TypeScript API cổng `8000` qua PM2 + systemd |
-| **Compute (Serverless)** | **AWS Lambda** | Function `astralfood-order-processor` (`Node.js 22.x`) tiêu thụ SQS batch, chạy song song `Promise.allSettled` |
+| **Compute (Serverless)** | **AWS Lambda** | Function `astralfood-order-processor` (`Node.js 22.x`, 256 MB, Timeout 30s) tiêu thụ SQS (`BatchSize = 10`, `ReportBatchItemFailures`), chạy song song `Promise.allSettled` |
 | **Database** | **Amazon RDS** | PostgreSQL 18.3 (`db.t4g.micro`, Single-AZ, SSL `sslmode=require`) lưu 7 bảng quan hệ |
 | **Storage** | **Amazon S3 (3 Buckets)** | `astralfood-frontend-*` (SPA Hosting), `astralfood-media-*` (Ảnh quán/món + CORS), `astralfood-invoices-*` (PDF VAT) |
-| **Networking & CDN** | **Amazon VPC & CloudFront** | VPC Security Groups cô lập EC2 ↔ RDS; 2 CloudFront distributions bọc HTTPS toàn bộ Frontend & Backend API |
-| **Security** | **AWS IAM & AWS WAF** | IAM Least Privilege (`Frontend-Group`, `Serverless-Group`) & AWS WAF (Free Plan) bảo vệ tầng biên CloudFront Backend |
+| **Networking & CDN** | **Amazon VPC & CloudFront** | Default VPC kèm Security Groups (`astralfood-ec2-sg`, `astralfood-rds-sg`, SSL `sslmode=require`); 2 CloudFront distributions bọc HTTPS toàn bộ Frontend & Backend API |
+| **Security** | **AWS IAM & AWS WAF** | IAM Least Privilege (`Frontend-Group`, `Serverless-Group`) & AWS WAF (`Core protections: Enabled - Monitor mode`, CloudFront Free Plan `$0/tháng`) |
 | **Integration & Email** | **Amazon SQS & Amazon SES** | Hàng đợi `astralfood-orders-queue` tách tải bất đồng bộ; SES xác thực email user, gửi Welcome Mail & thông báo đơn |
 | **Observability** | **Amazon CloudWatch** | Thu thập log thực thi Lambda Worker, theo dõi lỗi SES Sandbox và kiểm tra trạng thái vận hành |
 

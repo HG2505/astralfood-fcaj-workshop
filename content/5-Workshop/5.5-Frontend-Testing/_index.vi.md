@@ -60,6 +60,13 @@ curl -i https://d2mihrc22u6swg.cloudfront.net/api/v1/admin/stores
 2. Trên EC2 kiểm tra log trực tiếp bằng `pm2 logs astralfood-backend --lines 30`.
 3. Mở **AWS Cost Explorer** kiểm tra biểu đồ chi phí từng dịch vụ giữ đúng ngân sách Free Tier / Credit dự kiến.
 
+#### 4. Minh chứng Demo Sản phẩm Thực tế (Live Demo & Video)
+
+- **Live Frontend Production (CloudFront + S3):** [https://dl2uzojz50nh6.cloudfront.net](https://dl2uzojz50nh6.cloudfront.net)
+- **Live Backend API Production (CloudFront + WAF + EC2):** [https://d2mihrc22u6swg.cloudfront.net/api/v1](https://d2mihrc22u6swg.cloudfront.net/api/v1)
+- **Video Demo End-to-End (Khách hàng → Chủ quán → Admin → PDF S3 & SES):** [AstralFood_Live_Demo_VuHuyDuc.mp4](https://huyduck2005.github.io/fcaj-internship-report/videos/AstralFood_Live_Demo_VuHuyDuc.mp4)
+- **GitHub Repository Mã nguồn:** [https://github.com/KiroYHR/astral-food](https://github.com/KiroYHR/astral-food)
+
 ![Kết quả build TypeScript, chạy PM2 online và kiểm thử API RBAC qua CloudFront HTTPS](/images/5-Workshop/ec2-pm2-api-rbac-test.png)
 *Hình 5.5a: Kết quả chạy `npm run build` (`tsc`), tiến trình PM2 `astralfood-backend` trạng thái `online` trên EC2 và kiểm thử endpoint bảo vệ RBAC qua CloudFront HTTPS.*
 

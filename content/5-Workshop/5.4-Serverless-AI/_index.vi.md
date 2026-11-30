@@ -19,29 +19,33 @@ Khi khách đặt đơn (`POST /api/v1/orders`) hoặc chủ quán đổi trạn
 #### 2. Triển khai AWS Lambda `astralfood-order-processor` (`Node.js 22.x`)
 
 1. Tạo Execution Role cho Lambda gắn quyền đọc/xóa message SQS, ghi log CloudWatch, ghi hóa đơn lên S3 `astralfood-invoices-*` và gửi email qua `Amazon SES`.
-2. Tạo Lambda function `astralfood-order-processor` dùng runtime **Node.js 22.x** và kết nối **Event Source Mapping** từ `astralfood-orders-queue` (Batch size = `5`).
-3. **Điểm kỹ thuật then chốt (Fault Isolation):** Trong môi trường **AWS SES Sandbox**, gửi email tới địa chỉ chưa xác thực sẽ bị ném lỗi `MessageRejected`. Để lỗi gửi mail không làm hỏng việc xuất hóa đơn PDF và không đẩy SQS vào vòng lặp retry vô hạn, Lambda xử lý hai tác vụ song song bằng **`Promise.allSettled`** và bắt riêng `MessageRejected` làm cảnh báo an toàn:
+2. Tạo Lambda function `astralfood-order-processor` dùng runtime **Node.js 22.x** (`256 MB`, Timeout `30s`) và kết nối **Event Source Mapping** từ `astralfood-orders-queue` với **`Batch size = 10`** và bật **`ReportBatchItemFailures`** *(Ghi chú Production Roadmap: nâng `VisibilityTimeout = 180s` và gắn thêm SQS Dead-Letter Queue `maxReceiveCount = 3`)*.
+3. **Điểm kỹ thuật then chốt (Fault Isolation):** Trong môi trường **AWS SES Sandbox**, gửi email tới địa chỉ chưa xác thực sẽ bị ném lỗi `MessageRejected`. Để lỗi gửi mail không làm hỏng việc xuất hóa đơn PDF và không đẩy SQS vào vòng lặp retry vô hạn, Lambda xử lý hai tác vụ song song bằng **`Promise.allSettled`** và phân loại `isNonRetryableSesError()` để không đưa lỗi Sandbox vào `batchItemFailures`:
 
 ```javascript
-const [invoiceResult, emailResult] = await Promise.allSettled([
-  isCompleted ? generateAndUploadPdfInvoice(event) : Promise.resolve(null),
-  sendStatusEmailViaSES(event),
+const [invoiceResult, notificationResult] = await Promise.allSettled([
+  processInvoice(orderData),
+  processNotification(orderData),
 ]);
 
-if (emailResult.status === 'rejected') {
-  console.warn('[SES SANDBOX WARN]', emailResult.reason?.message);
-}
+const errors = [];
 if (invoiceResult.status === 'rejected') {
-  throw invoiceResult.reason; // Chỉ retry khi tác vụ PDF S3 thực sự lỗi
+  errors.push({ task: 'invoice', reason: invoiceResult.reason });
 }
+if (
+  notificationResult.status === 'rejected' &&
+  !isNonRetryableSesError(notificationResult.reason)
+) {
+  errors.push({ task: 'notification', reason: notificationResult.reason });
+}
+// Chỉ trả về batchItemFailures khi có lỗi thật sự cần SQS retry
 ```
 
-Đóng gói và deploy từ thư mục `lambda-workers/order-processor`:
+Đóng gói và deploy từ thư mục `lambda-workers`:
 
 ```powershell
-cd lambda-workers/order-processor
-npm install --omit=dev
-.\deploy-aws.ps1
+cd lambda-workers
+.\deploy-aws.ps1 -Region "ap-southeast-1" -SenderEmail "<YOUR_VERIFIED_SES_EMAIL>"
 ```
 
 #### 3. Cấu hình Amazon SES Verify Email & Email Chào Mừng tự động
