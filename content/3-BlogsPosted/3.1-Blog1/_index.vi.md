@@ -8,6 +8,9 @@ pre: " <b> 3.1. </b> "
 
 # FRONTEND HTTPS (CLOUDFRONT), BACKEND EC2 HTTP: BỌC HTTPS CHO API BẰNG CLOUDFRONT
 
+> **Tác giả:** Trần Lê Gia Huy (Huy Trần)  
+> **Link bài đăng gốc trên AWS Study Group VN:** https://www.facebook.com/groups/awsstudygroupfcj/posts/2352492748849017/
+
 Đưa Frontend React lên Amazon CloudFront (HTTPS) rồi gọi sang Backend Node.js trên Amazon EC2 (HTTP cổng `8000`) là trình duyệt sẽ chặn ngay lỗi **Mixed Content**. Khi triển khai dự án **AstralFood** ở **FCAJ** (`ap-southeast-1`), thay vì dựng Application Load Balancer (ALB) tốn ~$18.4/tháng cố định (chưa tính phí LCU và chi phí domain vì AWS Certificate Manager không cấp chứng chỉ public cho địa chỉ IP hay `*.compute.amazonaws.com`), nhóm mình đặt thêm một **CloudFront Distribution** trước EC2 để bọc HTTPS miễn phí (bạn cũng có thể gộp chung vào CloudFront của Frontend qua Behavior `/api/*` để chạy Same-Origin và không cần lo CORS).
 
 Tuy nhiên, CloudFront vốn được thiết kế để cache file tĩnh — dùng làm proxy cho REST API theo cấu hình mặc định rất dễ phát sinh lỗi. Dưới đây là cấu hình chuẩn và 4 bẫy kỹ thuật thực tế nhóm mình đã gặp.

@@ -8,6 +8,9 @@ pre: " <b> 3.2. </b> "
 
 # FROM LOCAL MOCK TO AWS PRODUCTION (S3 + CLOUDFRONT + WAF + SES + SQS/LAMBDA): 5 REAL-WORLD LESSONS BUILDING A MULTI-TENANT PLATFORM
 
+> **Author:** Hà Quang Huy (Kiro Huy)  
+> **Original Post on AWS Study Group VN:** https://www.facebook.com/groups/awsstudygroupfcj/posts/2352518148846477/
+
 Hi everyone, I am an intern in the **First Cloud AI Journey (FCAJ)** program. During my internship, our team built **AstralFood** — a multi-store (**Multi-Tenant**) online food ordering platform with three separate portals (**Customer**, **Merchant**, and **Admin**) running on AWS (**Amazon S3, Amazon CloudFront, AWS WAF, Amazon EC2, Amazon RDS PostgreSQL, Amazon SQS, AWS Lambda, and Amazon SES**).
 
 I was responsible for the entire Frontend (**React 19 + TypeScript + Vite**) and CDN deployment. While running in local Mock mode on my laptop felt smooth, switching to the real Production API on AWS quickly exposed subtle yet painful edge cases. Below are **5 practical lessons** I ran into and solved first-hand — hopefully helpful for anyone preparing to take their AWS project from local development to production.

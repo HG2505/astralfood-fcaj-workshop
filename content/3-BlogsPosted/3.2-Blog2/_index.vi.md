@@ -8,6 +8,9 @@ pre: " <b> 3.2. </b> "
 
 # TỪ LOCAL MOCK LÊN PRODUCTION AWS (S3 + CLOUDFRONT + WAF + SES + SQS/LAMBDA): 5 BÀI HỌC THỰC TẾ KHI LÀM NỀN TẢNG MULTI-TENANT
 
+> **Tác giả:** Hà Quang Huy (Kiro Huy)  
+> **Link bài đăng gốc trên AWS Study Group VN:** https://www.facebook.com/groups/awsstudygroupfcj/posts/2352518148846477/
+
 Chào mọi người, mình đang thực tập trong chương trình **First Cloud AI Journey (FCAJ)**. Trong kỳ thực tập, nhóm mình xây dựng **AstralFood** — một nền tảng đặt đồ ăn trực tuyến đa cửa hàng (**Multi-Tenant**) gồm 3 phân hệ tách biệt (**Khách hàng**, **Chủ quán**, **Quản trị viên**) trên hạ tầng AWS (**Amazon S3, Amazon CloudFront, AWS WAF, Amazon EC2, Amazon RDS PostgreSQL, Amazon SQS, AWS Lambda và Amazon SES**).
 
 Mình phụ trách toàn bộ phần Frontend (**React 19 + TypeScript + Vite**) và triển khai CDN. Lúc chạy ở chế độ Mock trên máy cá nhân thì mọi thứ khá mượt, nhưng khi chuyển sang Production API thật trên AWS, không ít lỗi "nhỏ mà đau" mới bắt đầu lộ ra. Mình tổng hợp lại **5 bài học thực tế** đã trực tiếp gặp và xử lý, hy vọng hữu ích cho các bạn đang chuẩn bị đưa đồ án từ local lên AWS.

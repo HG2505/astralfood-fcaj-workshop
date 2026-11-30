@@ -8,6 +8,9 @@ pre: " <b> 3.1. </b> "
 
 # FRONTEND HTTPS (CLOUDFRONT), BACKEND EC2 HTTP: WRAPPING HTTPS FOR YOUR API WITH CLOUDFRONT
 
+> **Author:** Trần Lê Gia Huy (Huy Trần)  
+> **Original Post on AWS Study Group VN:** https://www.facebook.com/groups/awsstudygroupfcj/posts/2352492748849017/
+
 Deploying a React frontend on Amazon CloudFront (HTTPS) and calling a Node.js backend on Amazon EC2 (HTTP port `8000`) immediately triggers a **Mixed Content** block in the browser. While building the **AstralFood** project at **FCAJ** (`ap-southeast-1`), instead of provisioning an Application Load Balancer (ALB) costing ~$18.4/month fixed (excluding LCU charges and a custom domain, since AWS Certificate Manager does not issue public certificates for raw IP addresses or `*.compute.amazonaws.com`), our team placed a **CloudFront Distribution** in front of EC2 to wrap HTTPS at zero extra cost (you can also merge it into the Frontend CloudFront distribution via an `/api/*` Behavior to run Same-Origin and eliminate CORS altogether).
 
 However, CloudFront is designed for static asset caching — using it as a reverse proxy for a REST API with default settings easily causes subtle issues. Below is the standard configuration and 4 real-world pitfalls our team ran into.

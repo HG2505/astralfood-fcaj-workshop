@@ -8,6 +8,9 @@ pre: " <b> 3.3. </b> "
 
 # AMAZON SQS + AWS LAMBDA + SES SANDBOX: 3 REAL-WORLD PITFALLS IN A SERVERLESS POST-ORDER PIPELINE AND HOW TO FIX THEM
 
+> **Author:** Vũ Huy Đức (Huy Đứck)  
+> **Original Post on AWS Study Group VN:** https://www.facebook.com/groups/awsstudygroupfcj/posts/2353307685434190/
+
 Hi everyone, I recently implemented an asynchronous post-order processing pipeline on AWS (`ap-southeast-1`) handling two tasks right after checkout: generating a PDF invoice stored in **Amazon S3** and sending a confirmation email via **Amazon SES**. Everything passed 100% in local unit tests, yet once deployed to AWS and inspected in CloudWatch Logs, **3 subtle pitfalls** surfaced immediately. Here is a concise summary to help fellow Serverless builders save debugging time.
 
 ![Serverless Post-Order Processing Flow on AWS: SQS, Lambda, S3, and SES](/images/3-BlogsPosted/blog3-sqs-lambda-s3-ses.jpg)

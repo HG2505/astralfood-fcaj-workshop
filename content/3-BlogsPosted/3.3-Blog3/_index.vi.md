@@ -8,6 +8,9 @@ pre: " <b> 3.3. </b> "
 
 # AMAZON SQS + AWS LAMBDA + SES SANDBOX: 3 BẪY THỰC TẾ KHI LÀM LUỒNG HẬU KỲ ĐƠN HÀNG SERVERLESS VÀ CÁCH XỬ LÝ
 
+> **Tác giả:** Vũ Huy Đức (Huy Đứck)  
+> **Link bài đăng gốc trên AWS Study Group VN:** https://www.facebook.com/groups/awsstudygroupfcj/posts/2353307685434190/
+
 Chào mọi người, gần đây mình triển khai luồng xử lý hậu kỳ đơn hàng bất đồng bộ trên AWS (vùng `ap-southeast-1`) gồm 2 tác vụ sau khi chốt đơn là xuất hóa đơn PDF lưu lên **Amazon S3** và gửi email xác nhận qua **Amazon SES**. Lúc viết code và chạy unit test local thì mọi thứ xanh 100%, nhưng khi đưa lên chạy thật trên AWS và soi CloudWatch Logs thì lộ ra **3 lỗi rất dễ dính**. Mình chia sẻ lại ngắn gọn để anh em làm đồ án Serverless đỡ mất thời gian gỡ lỗi giống mình.
 
 ![Luồng xử lý hậu kỳ đơn hàng Serverless trên AWS: SQS, Lambda, S3 và SES](/images/3-BlogsPosted/blog3-sqs-lambda-s3-ses.jpg)
