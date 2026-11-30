@@ -19,6 +19,8 @@ chapter: false
 
 &emsp; **Ngành:** Công nghệ thông tin — Software Engineer
 
+&emsp; **Lớp:** FCAJ - UMT - Season 1
+
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
