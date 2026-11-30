@@ -106,7 +106,7 @@ Estimated monthly cost via **AWS Pricing Calculator** in **Asia Pacific (Singapo
 | Risk | Likelihood | Impact | Mitigation Applied |
 | :--- | :---: | :---: | :--- |
 | **AWS SES Sandbox rejects unverified emails (`MessageRejected`)** | High | Medium | Auto-verify emails upon registration and isolate SES errors in Lambda via `Promise.allSettled` so SQS never dead-loops and PDF creation succeeds |
-| **External Gemini AI deprecation or overload (`403`/`404`/`503`)** | Medium | Low | Implemented `v1beta` REST **Model Cascade** (`gemini-flash-lite-latest` → `gemini-flash-latest` → `gemini-3.8-flash`) plus Vietnamese smart fallback |
+| **External Gemini AI deprecation or overload (`403`/`404`/`503`)** | Medium | Low | Implemented `v1beta` REST **Model Cascade** (`gemini-flash-lite-latest` → `gemini-flash-latest`) plus Vietnamese smart fallback |
 | **Credential leakage or unexpected cloud billing** | Low | High | Scoped IAM *Least Privilege*, strict `.gitignore`, zero hardcoded secrets, and active AWS Cost Explorer / Billing monitoring |
 | **Cross-tenant data access or spam store listings** | Low | High | Enforced JWT RBAC, `assertStoreOwnership`, and Admin store approval gates before enabling menu edits |
 

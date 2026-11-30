@@ -56,8 +56,7 @@ Trong `backend/src/services/aiService.ts`, thay vì phụ thuộc cứng vào 1 
 1. `process.env.GEMINI_MODEL` (nếu cấu hình)
 2. `gemini-flash-lite-latest` *(ưu tiên vì tốc độ phản hồi nhanh ~1.2 giây)*
 3. `gemini-flash-latest`
-4. `gemini-3.8-flash`
-5. Cuối cùng rơi về `buildSmartFallback()` tiếng Việt theo nhóm món (phở/bún, cơm, trà/cà phê, gà rán/burger, ăn vặt) để tính năng không bao giờ chết khi demo.
+4. Cuối cùng rơi về `buildSmartFallback()` tiếng Việt theo nhóm món (phở/bún, cơm, trà/cà phê, gà rán/burger, ăn vặt) để tính năng không bao giờ chết khi demo.
 
 ![Kiến trúc luồng xử lý đơn hàng Serverless SQS, Lambda, S3 PDF và SES](/images/5-Workshop/lambda-sqs-ses-architecture.jpg)
 *Hình 5.4a: Đường ống xử lý hậu kỳ đơn hàng bất đồng bộ trên AWS (`ap-southeast-1`): `EC2` → `Amazon SQS` → `AWS Lambda (astralfood-order-processor)` → song song lưu hóa đơn PDF lên `Amazon S3` và gửi email qua `Amazon SES`, giám sát qua `CloudWatch`.*

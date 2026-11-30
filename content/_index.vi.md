@@ -11,7 +11,7 @@ chapter: false
 
 &emsp; **Họ và tên:** Trần Lê Gia Huy (**MSSV:** 2302700324)
 
-&emsp; **Số điện thoại:** 0944707759
+&emsp; **Số điện thoại:** 0944 *** 759
 
 &emsp; **Email:** tranlegiahuy25052005@gmail.com
 

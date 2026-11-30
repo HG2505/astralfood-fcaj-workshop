@@ -106,7 +106,7 @@ Bảng dự toán dưới đây được tính bằng **AWS Pricing Calculator**
 | Rủi ro | Xác suất | Mức ảnh hưởng | Phương án giảm thiểu đã triển khai |
 | :--- | :---: | :---: | :--- |
 | **AWS SES Sandbox từ chối email chưa xác thực (`MessageRejected`)** | Cao | Trung bình | Tự động kích hoạt verify SES khi đăng ký; bọc `Promise.allSettled` trong Lambda để cô lập lỗi SES không làm treo SQS retry hay hỏng tạo PDF |
-| **Lỗi / Gián đoạn API Gemini AI bên ngoài (`403`, `404`, `503`)** | Trung bình | Thấp | Áp dụng cơ chế **Model Cascade** (`gemini-flash-lite-latest` → `gemini-flash-latest` → `gemini-3.8-flash`) kèm **Smart Fallback tiếng Việt** không làm gián đoạn trải nghiệm Chủ quán |
+| **Lỗi / Gián đoạn API Gemini AI bên ngoài (`403`, `404`, `503`)** | Trung bình | Thấp | Áp dụng cơ chế **Model Cascade** (`gemini-flash-lite-latest` → `gemini-flash-latest`) kèm **Smart Fallback tiếng Việt** không làm gián đoạn trải nghiệm Chủ quán |
 | **Rò rỉ khóa bảo mật hoặc vượt ngân sách Cloud** | Thấp | Cao | Áp quyền IAM *Least Privilege*, chặn `.env` trên `.gitignore`, theo dõi sát **AWS Cost Explorer** & đặt cảnh báo Billing |
 | **Chủ quán truy cập chéo dữ liệu hoặc mở quán spam** | Thấp | Cao | Kiểm tra RBAC JWT trên mọi route, khóa `assertStoreOwnership` và bắt buộc Admin phê duyệt (`isActive`) trước khi thêm món |
 

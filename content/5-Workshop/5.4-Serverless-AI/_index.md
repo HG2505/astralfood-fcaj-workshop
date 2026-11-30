@@ -56,8 +56,7 @@ In `backend/src/services/aiService.ts`, instead of locking onto a single model p
 1. `process.env.GEMINI_MODEL` (optional override)
 2. `gemini-flash-lite-latest` *(fast primary responder ~1.2s)*
 3. `gemini-flash-latest`
-4. `gemini-3.8-flash`
-5. Vietnamese dish-aware `buildSmartFallback()` ensuring zero user-facing downtime during demos.
+4. Vietnamese dish-aware `buildSmartFallback()` ensuring zero user-facing downtime during demos.
 
 ![Serverless Order Processing Pipeline: SQS, Lambda, S3 PDF, and SES](/images/5-Workshop/lambda-sqs-ses-architecture.jpg)
 *Figure 5.4a: Asynchronous Serverless post-order pipeline on AWS (`ap-southeast-1`): `EC2` → `Amazon SQS` → `AWS Lambda (astralfood-order-processor)` → parallel `S3` PDF invoice storage and `Amazon SES` email notifications monitored via `CloudWatch`.*
