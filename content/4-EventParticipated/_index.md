@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-During my internship in the First Cloud AI Journey (FCAJ) program, I participated in four key AWS and industry community events. Each event offered valuable real-world insights into Cloud Computing, Generative AI, and Agentic AI, as well as direct networking with practitioners and engineering teams.
+During my internship in the First Cloud AI Journey (FCAJ) program, I participated in five key AWS and industry community events. Each event offered valuable real-world insights into Cloud Computing, Generative AI, and Agentic AI, as well as direct networking with practitioners and engineering teams.
 
 ### [Event 1](4.1-Event1/)  
 &emsp;**Event Name:** Buildrathon Kickoff: Code the Future with CMC Global  
@@ -42,6 +42,17 @@ During my internship in the First Cloud AI Journey (FCAJ) program, I participate
 ---
 
 ### [Event 4](4.4-Event4/)  
+&emsp;**Event Name:** FCAJ Meetup — Hear, Think, Speak: Building a Vietnamese AI Voice Contact Center on AWS  
+
+&emsp;**Date & Time:** October 24, 2026  
+
+&emsp;**Location:** 26th Floor, Bitexco Financial Tower, 02 Hai Trieu Street, Ho Chi Minh City  
+
+&emsp;**Role:** Attendee  
+
+---
+
+### [Event 5](4.5-Event5/)  
 &emsp;**Event Name:** Amazon Volunteering Event — “Smart Plushies for Children” (with Operation Smile Vietnam)  
 
 &emsp;**Date & Time:** October 26, 2026  
